@@ -1,0 +1,16 @@
+test_dataset:
+  dataset:
+    name: image-folder
+    args:
+      root_path: DIV2K/DIV2K_valid_HR
+  wrapper:
+    name: sr-implicit-downsampled 
+    args:
+      scale_min: 6
+      scale_max: 6
+      # 關鍵修正：將 sample_q 設為 null 或不設定
+      # 這樣 Wrapper 就會輸出整張圖的所有像素，而不是只取 2304 點
+      sample_q: null 
+  batch_size: 1
+eval_type: div2k-6 
+eval_bsize: 30000 # 設為 5000 比較保險

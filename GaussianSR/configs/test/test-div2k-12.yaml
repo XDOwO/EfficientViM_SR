@@ -1,0 +1,18 @@
+test_dataset:
+  dataset:
+    name: image-folder
+    args:
+      root_path: DIV2K/DIV2K_valid_HR 
+  wrapper:
+    name: sr-implicit-downsampled 
+    args:
+      # 將縮放倍率修改為 12
+      scale_min: 12
+      scale_max: 12
+      sample_q: null # 保持為 null 以進行全圖測試
+  batch_size: 1
+
+# 更改評估類型為 12
+eval_type: div2k-12 
+# 由於 x12 的像素點是 x6 的四倍 (144 vs 36)，建議維持較低的 bsize 避免 OOM
+eval_bsize: 30000
