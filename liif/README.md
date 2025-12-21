@@ -1,4 +1,18 @@
 # EfficientViM-LIIF 測試評估指南
+## 🛠️ 環境需求 (Requirements)
+* **程式語言**: Python 3.x
+* **深度學習框架**: PyTorch 1.6.0+ (需支援 CUDA)
+* **必要套件**:
+    * `tensorboardX`: 用於訓練過程視覺化。
+    * `pyyaml`: 用於解析 .yaml 設定檔。
+    * `numpy`: 矩陣運算與數據處理。
+    * `tqdm`: 測試進度條顯示。
+    * `imageio`: 影像讀取與儲存。
+
+安裝指令範例：
+```bash
+pip install torch==1.6.0 tensorboardX pyyaml numpy tqdm imageio
+```
 ## 📂 資料夾與權重配置
 要記得把dataset放在對應位置
 
