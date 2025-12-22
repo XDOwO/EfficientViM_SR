@@ -1,0 +1,15 @@
+{
+  "id": "tinghaohsufromnycu/efficientvim-sr-gaussiansr",
+  "title": "EfficientViM SR GaussianSR Test",
+  "code_file": "kaggle_test.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": ["tinghaohsufromnycu/div2k-dataset"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

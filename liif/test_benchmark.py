@@ -28,7 +28,7 @@ def batched_predict(model, inp, coord, cell, bsize):
         pred = torch.cat(preds, dim=1)
     return pred
 
-def run_benchmark(config, model_path, scales=[2, 6, 12]):
+def run_benchmark(config, model_path, scales=[3, 6, 12]):
     # 1. 載入模型
     print(f"Loading model from: {model_path}")
     checkpoint = torch.load(model_path)
@@ -137,4 +137,4 @@ if __name__ == '__main__':
         config = yaml.load(f, Loader=yaml.FullLoader)
 
     # 執行測試
-    run_benchmark(config, args.model, scales=[2, 6, 12])
+    run_benchmark(config, args.model, scales=[3, 6, 12])

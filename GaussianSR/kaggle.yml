@@ -1,0 +1,11 @@
+project: efficientvim-sr-gaussiansr
+kernel_slug: tinghaohsufromnycu/efficientvim-sr-gaussiansr
+code_file: kaggle_test.ipynb
+accelerator: gpu
+internet: true
+privacy: private
+datasets:
+  - tinghaohsufromnycu/div2k-dataset
+competitions: []
+outputs:
+  download_to: .kaggle-outputs/

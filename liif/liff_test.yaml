@@ -2,7 +2,7 @@ test_dataset:
   dataset:
     name: image-folder
     args:
-      root_path: ./load/archive/DIV2K_valid_HR/DIV2K_valid_HR # 你的原圖路徑
+      root_path: ../../DIV2k/DIV2K_valid_HR # 你的原圖路徑
   wrapper:
     name: sr-implicit-downsampled # 使用你「放一組就可以」的做法
     args:

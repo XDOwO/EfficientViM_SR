@@ -82,7 +82,6 @@ def eval_psnr(loader, model, data_norm=None, eval_type=None, eval_bsize=None,
             batch[k] = v.cuda()
 
         inp = (batch['inp'] - inp_sub) / inp_div
-        
         # 同步 GPU 以確保計時準確
         torch.cuda.synchronize()
         start_time = time.time()
@@ -169,7 +168,7 @@ if __name__ == '__main__':
     parser.add_argument('--models', nargs='+', help='輸入多個 .pth 權重路徑', required=True)
     
     # 分成三個獨立參數
-    parser.add_argument('--dataset_path1', help='對應 x2 的路徑 (1個或2個)', required=True)
+    parser.add_argument('--dataset_path1', help='對應 x3 的路徑 (1個或2個)', required=True)
     parser.add_argument('--dataset_path2', help='對應 x6 的路徑 (1個或2個)', required=True)
     parser.add_argument('--dataset_path3', help='對應 x12 的路徑 (1個或2個)', required=True)
     
@@ -180,9 +179,9 @@ if __name__ == '__main__':
 
     # 綁定配置檔案與對應的輸入參數
     tasks = [
-        ('configs/test/test-div2k-2.yaml', args.dataset_path1),
+        ('configs/test/test-div2k-12.yaml', args.dataset_path1),
         ('configs/test/test-div2k-6.yaml', args.dataset_path2),
-        ('configs/test/test-div2k-12.yaml', args.dataset_path3)
+        ('configs/test/test-div2k-3.yaml', args.dataset_path3)
     ]
 
     for model_path in args.models:
@@ -194,7 +193,6 @@ if __name__ == '__main__':
         checkpoint = torch.load(model_path, map_location='cpu')
         model_spec = checkpoint['model']
         model = models.make(model_spec, load_sd=True).cuda()
-
         for config_path, raw_path in tasks:
             if not os.path.exists(config_path):
                 continue

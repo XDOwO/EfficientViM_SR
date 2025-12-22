@@ -1,16 +1,16 @@
 test_dataset:
   dataset:
-    name: paired-image-folders
+    name: image-folder
     args:
-      root_path_1: /root/data/DIV2K/DIV2K_valid_LR_bicubic/X3
-      root_path_2: /root/data/DIV2K/DIV2K_valid_HR
+      root_path: DIV2K/DIV2K_valid_HR
   wrapper:
-    name: sr-implicit-paired
-    args: {}
+    name: sr-implicit-downsampled 
+    args:
+      scale_min: 3
+      scale_max: 3
+      # 關鍵修正：將 sample_q 設為 null 或不設定
+      # 這樣 Wrapper 就會輸出整張圖的所有像素，而不是只取 2304 點
+      sample_q: null 
   batch_size: 1
 eval_type: div2k-3
-eval_bsize: 30000
-
-data_norm:
-  inp: {sub: [0.5], div: [0.5]}
-  gt: {sub: [0.5], div: [0.5]}
+eval_bsize: 30000 # 設為 5000 比較保險

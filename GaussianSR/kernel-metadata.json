@@ -1,0 +1,15 @@
+{
+  "id": "tinghaohsufromnycu/EfficientVIM_SR_GaussianSR",
+  "title": "EfficientViM Super-Resolution on GaussianSR",
+  "code_file": "test.py",
+    "language": "python",
+    "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": ["tinghaohsufromnycu/div2k-dataset"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

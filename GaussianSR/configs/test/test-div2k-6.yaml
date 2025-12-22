@@ -13,4 +13,4 @@ test_dataset:
       sample_q: null 
   batch_size: 1
 eval_type: div2k-6 
-eval_bsize: 30000 # 設為 5000 比較保險
+eval_bsize: 300 # 設為 5000 比較保險
